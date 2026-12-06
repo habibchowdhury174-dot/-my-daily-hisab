@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>My Daily Hisab</title>
+<style>
+:root{--green:#14532d;--green2:#166534;--gold:#d4a72c;--bg:#f4f7f2;--card:#fff;--ink:#17251b;--muted:#718076;--red:#dc5353}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#14532d,#1d7542);color:white;padding:22px 16px 34px;border-radius:0 0 26px 26px}
+.wrap{max-width:760px;margin:auto;padding:0 15px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:#f5d77a;color:#174b2b;display:grid;place-items:center;font-size:25px;box-shadow:0 5px 15px #0002}
+h1{font-size:21px;margin:0}.sub{font-size:12px;color:#d8eadc;margin-top:3px}
+.balance{margin-top:22px}.balance small{color:#d9eadc}.balance strong{display:block;font-size:34px;margin-top:4px;letter-spacing:.2px}
+main{margin-top:-17px;padding-bottom:35px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile,.panel{background:var(--card);border-radius:18px;padding:16px;box-shadow:0 5px 20px #183a2010}.tile small{color:var(--muted)}.tile b{display:block;font-size:20px;margin-top:5px}.income{color:#16834a}.expense{color:var(--red)}
+.panel{margin-top:14px}.panel h2{font-size:16px;margin:0 0 14px}.switch{display:flex;gap:8px;margin-bottom:14px}.switch button{flex:1;border:1px solid #dce5dc;background:#f7faf6;padding:10px;border-radius:11px;font-weight:700;color:var(--muted)}.switch button.active{background:#e3f3e7;border-color:#9bc9a7;color:var(--green)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,select{width:100%;padding:12px;border:1px solid #dce5dc;border-radius:11px;background:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:#4a9b65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.save{width:100%;border:0;border-radius:12px;background:var(--green);color:white;font-weight:700;padding:13px;margin-top:15px;font:inherit}.save:active{transform:scale(.99)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}.toolbar input{max-width:160px;padding:8px}.entry{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #edf1ed}.entry:last-child{border:0}.dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#e7f5ea}.dot.out{background:#fff0f0}.details{flex:1;min-width:0}.details b{font-size:14px;display:block}.details small{color:var(--muted);font-size:11px}.amount{font-weight:700;font-size:14px;white-space:nowrap}.del{border:0;background:transparent;color:#a3ada5;font-size:18px;padding:5px}
+.empty{text-align:center;color:var(--muted);padding:22px 0;font-size:13px}.foot{text-align:center;color:#9aa59c;font-size:11px;padding:20px}
+@media(min-width:620px){header{padding-top:30px}.balance strong{font-size:40px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><div class="logo">৳</div><div><h1>My Daily Hisab</h1><div class="sub">আপনার প্রতিদিনের আয়-ব্যয়ের হিসাব</div></div></div>
+ <div class="balance"><small>বর্তমান ব্যালেন্স</small><strong id="balance">৳ ০</strong></div>
+</div></header>
+<main class="wrap">
+ <section class="summary">
+  <div class="tile"><small>মোট আয়</small><b class="income" id="totalIn">৳ ০</b></div>
+  <div class="tile"><small>মোট ব্যয়</small><b class="expense" id="totalOut">৳ ০</b></div>
+ </section>
+ <section class="panel">
+  <h2>নতুন হিসাব যোগ করুন</h2>
+  <div class="switch"><button id="inBtn" class="active" type="button">＋ আয়</button><button id="outBtn" type="button">－ ব্যয়</button></div>
+  <form id="entryForm">
+   <label for="amount">টাকার পরিমাণ (৳)</label><input id="amount" type="number" min="1" step="0.01" placeholder="যেমন: ৫০০" required>
+   <div class="grid"><div><label for="category">খাত</label><select id="category"><option>বেতন</option><option>ব্যবসার আয়</option><option>খাবার</option><option>যাতায়াত</option><option>বাজার</option><option>বিল</option><option>অন্যান্য</option></select></div><div><label for="date">তারিখ</label><input id="date" type="date" required></div></div>
+   <label for="note">বিবরণ (ঐচ্ছিক)</label><input id="note" maxlength="80" placeholder="কিসের হিসাব?">
+   <button class="save" type="submit">হিসাব সংরক্ষণ করুন</button>
+  </form>
+ </section>
+ <section class="panel">
+  <div class="toolbar"><h2>হিসাবের তালিকা</h2><input id="filterDate" type="month" aria-label="মাস অনুযায়ী ফিল্টার"></div>
+  <div id="history"><div class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</div></div>
+ </section>
+ <div class="foot">আপনার হিসাব এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে।</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'৳ '+Number(n).toLocaleString('bn-BD',{maximumFractionDigits:2});
+let type='in',items=[];
+try{items=JSON.parse(localStorage.getItem('myDailyHisabEntries')||'[]')}catch(e){items=[]}
+$('date').value=new Date().toISOString().slice(0,10);
+function setType(t){type=t;$('inBtn').classList.toggle('active',t==='in');$('outBtn').classList.toggle('active',t==='out');$('category').innerHTML=(t==='in'?['বেতন','ব্যবসার আয়','অন্যান্য']:['খাবার','যাতায়াত','বাজার','বিল','স্বাস্থ্য','অন্যান্য']).map(x=>'<option>'+x+'</option>').join('')}
+$('inBtn').onclick=()=>setType('in');$('outBtn').onclick=()=>setType('out');
+function save(){localStorage.setItem('myDailyHisabEntries',JSON.stringify(items))}
+function render(){
+ const inc=items.filter(x=>x.type==='in').reduce((s,x)=>s+x.amount,0),out=items.filter(x=>x.type==='out').reduce((s,x)=>s+x.amount,0);
+ $('balance').textContent=fmt(inc-out);$('totalIn').textContent=fmt(inc);$('totalOut').textContent=fmt(out);
+ const month=$('filterDate').value;const list=items.filter(x=>!month||x.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $('history').innerHTML=list.length?list.map(x=>'<div class="entry"><div class="dot '+(x.type==='out'?'out':'')+'">'+(x.type==='in'?'↙':'↗')+'</div><div class="details"><b>'+esc(x.category)+(x.note?' · '+esc(x.note):'')+'</b><small>'+new Date(x.date+'T00:00:00').toLocaleDateString('bn-BD')+'</small></div><div class="amount '+(x.type==='in'?'income':'expense')+'">'+(x.type==='in'?'+':'−')+fmt(x.amount)+'</div><button class="del" title="মুছুন" aria-label="মুছুন" data-id="'+x.id+'">×</button></div>').join(''):'<div class="empty">এই সময়ে কোনো হিসাব নেই।</div>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!(amount>0))return;items.push({id:Date.now(),type,amount,category:$('category').value,date:$('date').value,note:$('note').value.trim()});save();e.target.reset();$('date').value=new Date().toISOString().slice(0,10);render()});
+$('history').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;if(confirm('এই হিসাবটি মুছে ফেলবেন?')){items=items.filter(x=>x.id!==Number(b.dataset.id));save();render()}});
+$('filterDate').addEventListener('change',render);render();
+</script>
+</body></html>
