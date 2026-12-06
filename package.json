@@ -1,0 +1,16 @@
+{
+  "name": "my-daily-hisab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My Daily Hisab Android wrapper build",
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('www',{recursive:true}); for (const f of ['index.html','icon.svg','manifest.webmanifest','service-worker.js']) { if(require('fs').existsSync(f)) require('fs').copyFileSync(f,'www/'+f); }\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
