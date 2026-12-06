@@ -1,0 +1,8 @@
+{
+  "appId": "com.habibchowdhury.mydailyhisab",
+  "appName": "My Daily Hisab",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
